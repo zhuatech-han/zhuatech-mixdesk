@@ -2,7 +2,7 @@
 
 # MixDesk · 知华搅拌站排队系统
 
-[知华科技（上海如静知华信息科技有限公司）](https://www.zhuatech.cn/) · v1.0.0 · Spring Boot、Vue 3、MySQL 8.4
+[知华科技（上海如静知华信息科技有限公司）](https://www.zhuatech.cn/) · v1.1.0 · Spring Boot、Vue 3、MySQL 8.4
 
 搅拌车司机按工地、强度等级和计划方量预约。调度员依次叫车，安排装料位，核对实装方量并登记进出站。工作台按工地和强度等级汇总当日车次与方量。
 
@@ -64,6 +64,14 @@
 
 ![按岗位和作业区分配员工。](docs/images/accounts.png)
 
+按姓名、账号或状态查找员工。查看详情、修改资料后，列表保留原筛选和页码。
+
+![员工详情](docs/images/staff-detail.png)
+
+![编辑员工](docs/images/staff-edit.png)
+
+<img src="docs/images/staff-phone.png" width="224" alt="手机员工列表"> <img src="docs/images/staff-view.png" width="224" alt="手机详情"> <img src="docs/images/staff-form.png" width="224" alt="手机编辑">
+
 管理员可单独授权叫号、启停、导出和审计。
 
 ![管理员可单独授权叫号、启停、导出和审计。](docs/images/permission.png)
@@ -114,6 +122,7 @@ npx playwright install chromium
 WEB_PORT=15132 node scripts/init-env.js .env.qa
 docker compose -p mixdeskqa --env-file .env.qa up -d --build --wait --wait-timeout 180
 CHANNEL=chromium QUEUE_TEST_ENV=.env.qa npm run test:enterprise
+CHANNEL=chromium QUEUE_TEST_ENV=.env.qa node test/console.js
 docker compose -p mixdeskqa --env-file .env.qa stop
 ```
 
